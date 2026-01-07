@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fois-worker
+  labels:
+    app: fois-worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fois-worker
+  template:
+    metadata:
+      labels:
+        app: fois-worker
+    spec:
+      containers:
+      - name: fois-worker
+        image: fois-worker:latest
+        imagePullPolicy: IfNotPresent
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        env:
+        - name: PYTHONUNBUFFERED
+          value: "1"
+        # Secrets should be mounted or passed as env vars here
+        # - name: GOOGLE_APPLICATION_CREDENTIALS
+        #   value: "/app/secrets/serviceAccountKey.json"
+        # volumeMounts:
+        # - name: google-cloud-key
+        #   mountPath: /app/secrets
+        #   readOnly: true
+      # volumes:
+      # - name: google-cloud-key
+      #   secret:
+      #     secretName: firestore-key
